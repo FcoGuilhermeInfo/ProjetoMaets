@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja - MAETS</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/store.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html" class="active">Loja</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="community.html">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="#" id="logoutBtn">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="store-container">
+        <!-- Featured Games -->
+        <section class="featured-games">
+            <div class="featured-carousel">
+                <div class="featured-slide active">
+                    <a href="games/enchanted-glade.html" class="game-link">
+                        <img src="imagens/enchantedglade.png" alt="Enchanted Glade">
+                        <div class="featured-info">
+                            <div class="featured-content">
+                                <h2>Enchanted Glade</h2>
+                                <p>Explore um mundo mágico, vasto e cheio de mistérios e perigos! Enfrente criaturas místicas, descubra tesouros antigos e desvende os segredos deste reino encantado.</p>
+                                <div class="game-tags">
+                                    <span class="tag">RPG</span>
+                                    <span class="tag">Mundo Aberto</span>
+                                    <span class="tag">Fantasia</span>
+                                    <span class="tag">Aventura</span>
+                                </div>
+                                <div class="featured-promotion-block">
+                                    <div class="promotion-label">Oferta Especial</div>
+                                    <div class="price-and-buy-area">
+                                        <div class="discount-percentage">-40%</div>
+                                        <div class="prices">
+                                            <span class="original-price">R$ 199,90</span>
+                                            <span class="current-price" data-price-range="medium">R$ 119,90</span>
+                                        </div>
+                                        <button class="buy-button">Comprar Agora</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="featured-slide">
+                    <a href="games/speed-rush.html" class="game-link">
+                        <img src="imagens/speedrush.png" alt="Speed Rush">
+                        <div class="featured-info">
+                            <div class="featured-content">
+                                <h2>Speed Rush</h2>
+                                <p>Passe por todos os obstáculos com a velocidade máxima! Um jogo de corrida arcade com pistas desafiadoras e carros personalizáveis.</p>
+                                <div class="game-tags">
+                                    <span class="tag">Corrida</span>
+                                    <span class="tag">Arcade</span>
+                                    <span class="tag">Multiplayer</span>
+                                    <span class="tag">Competitivo</span>
+                                </div>
+                                <div class="featured-promotion-block">
+                                    <div class="promotion-label">Oferta Especial</div>
+                                    <div class="price-and-buy-area">
+                                        <div class="discount-percentage">-40%</div>
+                                        <div class="prices">
+                                            <span class="original-price">R$ 149,90</span>
+                                            <span class="current-price" data-price-range="low">R$ 89,90</span>
+                                        </div>
+                                        <button class="buy-button">Comprar Agora</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="featured-slide">
+                    <a href="games/cyber-mission-2088.html" class="game-link">
+                        <img src="imagens/cybermission2088.png" alt="Cyber Mission 2088">
+                        <div class="featured-info">
+                            <div class="featured-content">
+                                <h2>Cyber Mission 2088</h2>
+                                <p>Um FPS futurista onde você é um agente de elite em missões de alta tecnologia. Enfrente inimigos cibernéticos e desvende uma conspiração global.</p>
+                                <div class="game-tags">
+                                    <span class="tag">FPS</span>
+                                    <span class="tag">Ação</span>
+                                    <span class="tag">Futurista</span>
+                                    <span class="tag">Multiplayer</span>
+                                </div>
+                                <div class="featured-promotion-block">
+                                    <div class="promotion-label">Oferta Especial</div>
+                                    <div class="price-and-buy-area">
+                                        <div class="discount-percentage">-30%</div>
+                                        <div class="prices">
+                                            <span class="original-price">R$ 349,90</span>
+                                            <span class="current-price" data-price-range="high">R$ 244,90</span>
+                                        </div>
+                                        <button class="buy-button">Comprar Agora</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="carousel-dots"></div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="special-offers">
+            <h2>Ofertas Especiais</h2>
+            <div class="offers-grid">
+                <div class="game-card">
+                    <img src="imagens/soccerleague.png" alt="Soccer League">
+                    <div class="discount-badge">-50%</div>
+                    <div class="game-info">
+                        <h3 class="game-title">Soccer League</h3>
+                        <div class="game-tags">
+                            <span class="tag">Esportes</span>
+                            <span class="tag">Multiplayer</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="original-price">R$ 299,90</span>
+                                <span class="current-price" data-price-range="high">R$ 149,90</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/speedrush.png" alt="Speed Rush">
+                    <div class="discount-badge">-40%</div>
+                    <div class="game-info">
+                        <h3 class="game-title">Speed Rush</h3>
+                        <div class="game-tags">
+                            <span class="tag">Corrida</span>
+                            <span class="tag">Arcade</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="original-price">R$ 149,90</span>
+                                <span class="current-price" data-price-range="medium">R$ 89,90</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/sunnydays.png" alt="Sunny Days">
+                    <div class="discount-badge">-60%</div>
+                    <div class="game-info">
+                        <h3 class="game-title">Sunny Days</h3>
+                        <div class="game-tags">
+                            <span class="tag">Simulação</span>
+                            <span class="tag">Casual</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="original-price">R$ 179,90</span>
+                                <span class="current-price" data-price-range="low">R$ 71,90</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Comprar Agora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section class="new-releases">
+            <h2>Lançamentos</h2>
+            <div class="releases-grid">
+                <div class="game-card">
+                    <img src="imagens/mysticquest.png" alt="Mystic Quest">
+                    <div class="free-badge">Grátis</div>
+                    <div class="game-info">
+                        <h3 class="game-title">Mystic Quest</h3>
+                        <div class="game-tags">
+                            <span class="tag">Mundo Aberto</span>
+                            <span class="tag">Luta</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="current-price" data-price-range="free">Grátis</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Jogar Agora</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/urbancodes.png" alt="Urban Codes">
+                    <div class="game-info">
+                        <h3 class="game-title">Urban Codes</h3>
+                        <div class="game-tags">
+                            <span class="tag">Hacker</span>
+                            <span class="tag">Ação</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="current-price" data-price-range="high">R$ 299,90</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/dragondomain.png" alt="Dragon Domain">
+                    <div class="game-info">
+                        <h3 class="game-title">Dragon Domain</h3>
+                        <div class="game-tags">
+                            <span class="tag">Aventura</span>
+                            <span class="tag">Ação</span>
+                        </div>
+                        <div class="price-and-discount-area">
+                            <div class="prices">
+                                <span class="current-price" data-price-range="medium">R$ 249,90</span>
+                            </div>
+                        </div>
+                        <button class="buy-button">Comprar Agora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="mailto:contato@maets.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://twitter.com/maets" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com/maets" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/maets_br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Maets. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/user-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

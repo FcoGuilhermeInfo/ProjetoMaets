@@ -1,0 +1,361 @@
+/* Estilos gerais do chat - Gamer Theme */
+.chat-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 250px; /* Default: sidebar esquerda, chat principal, sidebar direita */
+    height: 100vh;
+    width: 100%;
+    background-color: #1a1a2e; /* Fundo escuro */
+    color: #e0e0e0; /* Cor do texto clara */
+    box-sizing: border-box;
+    transition: grid-template-columns 0.3s ease-in-out; /* Adiciona transição para o grid */
+}
+
+.chat-container.sidebar-right-hidden {
+    grid-template-columns: 280px 1fr 0px; /* Quando escondida: sidebar esquerda, chat principal, barra direita com largura zero */
+}
+
+/* Sidebar esquerda */
+.sidebar {
+    background-color: #16162b; /* Fundo um pouco mais escuro */
+    border-right: 1px solid #2a2a4a; /* Borda escura */
+    padding: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: #232340; /* Fundo escuro */
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #ff6b6b; /* Borda vermelha */
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid #ff6b6b; /* Borda vermelha para destaque */
+}
+
+.user-info {
+    flex: 1;
+}
+
+.username {
+    margin: 0;
+    font-size: 16px;
+    color: #ffffff; /* Cor do texto branca */
+}
+
+.status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: #ff6b6b; /* Fundo vermelho */
+    color: #ffffff; /* Texto branco */
+}
+
+.status.online {
+    background-color: #ff6b6b; /* Fundo vermelho */
+}
+
+.friends-list {
+    margin-top: 20px;
+}
+
+.search-friends input {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: #232340; /* Fundo escuro */
+    border: 1px solid #ff6b6b; /* Borda vermelha */
+    border-radius: 4px;
+    color: #e0e0e0; /* Cor do texto clara */
+    margin-bottom: 15px;
+}
+
+.search-friends input::placeholder {
+    color: #a0a0a0; /* Cor do placeholder */
+}
+
+.friend {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.friend:hover {
+    background-color: #2a2a4a; /* Fundo escuro no hover */
+}
+
+.friend .avatar {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    border: none; /* Sem borda vermelha na lista de amigos */
+}
+
+.friend-info {
+    flex: 1;
+}
+
+.friend-name {
+    font-size: 14px;
+    color: #e0e0e0; /* Cor do texto clara */
+}
+
+.friend-status {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background-color: #2a2a4a; /* Fundo escuro */
+    color: #e0e0e0; /* Texto claro */
+    margin-top: 4px;
+    display: inline-block;
+}
+
+.friend-status.online {
+    background-color: #ff6b6b; /* Fundo vermelho */
+    color: #ffffff; /* Texto branco */
+}
+
+/* Área principal do chat */
+.main-chat {
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a2e; /* Fundo escuro */
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #16162b; /* Fundo um pouco mais escuro */
+    border-bottom: 1px solid #2a2a4a; /* Borda escura */
+    color: #e0e0e0; /* Cor do texto clara */
+}
+
+.chat-info h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff; /* Cor do texto branca */
+}
+
+.chat-status {
+    font-size: 12px;
+    color: #ff6b6b; /* Cor vermelha */
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: #e0e0e0; /* Cor do ícone clara */
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.btn-icon:hover {
+    background-color: #232340; /* Fundo escuro no hover */
+}
+
+.messages-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #1a1a2e; /* Fundo escuro */
+}
+
+.message-input {
+    padding: 20px;
+    background-color: #16162b; /* Fundo um pouco mais escuro */
+    border-top: 1px solid #2a2a4a; /* Borda escura */
+    display: flex; /* Usar flexbox */
+    align-items: flex-end; /* Alinhar itens ao final do eixo cruzado (parte inferior) */
+    gap: 10px; /* Espaço entre a caixa de texto e o botão */
+}
+
+.message-input textarea {
+    flex-grow: 1; /* Permite que a caixa de texto cresça para preencher o espaço */
+    height: 60px;
+    padding: 12px;
+    background-color: #232340; /* Fundo escuro */
+    border: 1px solid #ff6b6b; /* Borda vermelha */
+    border-radius: 4px;
+    color: #e0e0e0; /* Cor do texto clara */
+    resize: none;
+    margin-bottom: 0; /* Remover margin-bottom para flexbox */
+}
+
+.message-input textarea::placeholder {
+    color: #a0a0a0; /* Cor do placeholder */
+}
+
+.send-button {
+    background-color: #ff6b6b; /* Cor de fundo vermelha */
+    color: #ffffff; /* Cor do texto branca */
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease; /* Adiciona transição */
+}
+
+.send-button:hover {
+    background-color: #ff8787; /* Cor de fundo mais clara no hover */
+    transform: scale(1.05); /* Aumenta ligeiramente no hover */
+}
+
+/* Sidebar direita */
+.right-sidebar {
+    background-color: #16162b; /* Fundo um pouco mais escuro */
+    border-left: 1px solid #2a2a4a; /* Borda escura */
+    padding: 20px;
+    overflow: hidden; /* Esconde conteúdo que vazar */
+    transition: all 0.3s ease-in-out; /* Transição para padding, etc. if needed */
+}
+
+.right-sidebar.hidden {
+    padding: 0;
+    border-left: none;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.active-users h4 {
+    margin: 0 0 15px 0;
+    color: #ffffff; /* Cor do texto branca */
+}
+
+.active-user {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.active-user:hover {
+     background-color: #232340; /* Fundo escuro no hover */
+}
+
+.active-user .avatar {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+     border: none; /* Sem borda vermelha na lista de usuários ativos */
+}
+
+.user-name {
+    font-size: 14px;
+    color: #e0e0e0; /* Cor do texto clara */
+}
+
+/* Estilos para mensagens */
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #232340; /* Fundo escuro */
+    border-radius: 4px;
+    border: 1px solid #2a2a4a; /* Borda escura */
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.message-author {
+    font-weight: bold;
+    color: #ff6b6b; /* Cor vermelha para o autor */
+    margin-right: 10px;
+}
+
+.message-time {
+    font-size: 12px;
+    color: #a0a0a0; /* Cor cinza para o tempo */
+}
+
+.message-content {
+    color: #e0e0e0; /* Cor do texto clara */
+}
+
+/* Estilo do botão de toggle */
+#toggle-right-sidebar {
+    background-color: #ff6b6b; /* Cor de fundo vermelha */
+    color: #ffffff; /* Cor do ícone branca */
+    border: none;
+    padding: 8px 12px; /* Ajuste o padding */
+    border-radius: 4px; /* Cantos arredondados */
+    cursor: pointer;
+    font-size: 1em; /* Tamanho do ícone */
+    transition: background-color 0.2s ease;
+    margin-left: 10px; /* Espaço à esquerda do botão de configurações (removido, mas manter margem) */
+}
+
+#toggle-right-sidebar:hover {
+    background-color: #ff8787; /* Cor de fundo mais clara no hover */
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease-in-out; /* Adiciona transição para a rotação */
+}
+
+.toggle-icon.rotated {
+    transform: rotate(180deg); /* Rotaciona 180 graus quando a barra estiver escondida */
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+    .chat-container {
+        grid-template-columns: 280px 1fr; /* Default: sidebar esquerda, chat principal */
+    }
+
+    .chat-container.sidebar-right-hidden {
+         grid-template-columns: 280px 1fr; /* No change in grid layout below 1200px, only visibility toggle */
+    }
+
+    .right-sidebar {
+        position: absolute; /* Posicionamento absoluto para sair do fluxo */
+        top: 0;
+        right: 0;
+        height: 100vh;
+        z-index: 100;
+        display: block; /* Garante que está block para a transição funcionar */
+        transform: translateX(0); /* Posição inicial */
+        background-color: #16162b; /* Fundo um pouco mais escuro */
+        border-left: 1px solid #2a2a4a; /* Borda escura */
+        transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out; /* Transição para mobile */
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .right-sidebar.hidden {
+        transform: translateX(100%); /* Move para fora da tela */
+        opacity: 0; /* Desaparece */
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-container {
+        grid-template-columns: 1fr;
+    }
+    .chat-container.sidebar-right-hidden {
+         grid-template-columns: 1fr;
+    }
+    .sidebar {
+        display: none;
+    }
+}

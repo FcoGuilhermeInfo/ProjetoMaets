@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAETS Chat</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/chat-styles.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="#">Loja</a>
+                <a href="#">Biblioteca</a>
+                <a href="#">Comunidade</a>
+                <a href="#">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="index.html">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <!-- Barra lateral esquerda -->
+        <div class="sidebar">
+            <div class="user-profile">
+                <img src="assets/default-avatar.png" alt="Avatar" class="avatar">
+                <div class="user-info">
+                    <h3 class="username">Usuário</h3>
+                    <span class="status online">Online</span>
+                </div>
+            </div>
+            
+            <div class="friends-list">
+                <h4>Amigos</h4>
+                <div class="search-friends">
+                    <input type="text" placeholder="Buscar amigos...">
+                </div>
+                <div class="friends">
+                    <!-- Lista de amigos será preenchida dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Área principal do chat -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <h2>Chat</h2>
+                    <span class="chat-status">0 online</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" id="toggle-right-sidebar" title="Mostrar/Esconder usuários ativos">
+                        <i class="fas fa-arrow-right toggle-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages-container">
+                <!-- Mensagens serão exibidas aqui -->
+            </div>
+
+            <div class="message-input">
+                <textarea placeholder="Digite sua mensagem..."></textarea>
+                <button class="send-button">Enviar</button>
+            </div>
+        </div>
+
+        <!-- Barra lateral direita (opcional) -->
+        <div class="right-sidebar">
+            <div class="active-users">
+                <h4>Usuários Ativos</h4>
+                <div class="users-list">
+                    <!-- Lista de usuários ativos será preenchida dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre a Maets</h3>
+                <ul>
+                    <li><a href="#">Sobre nós</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Status do Servidor</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Maets. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/chat.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

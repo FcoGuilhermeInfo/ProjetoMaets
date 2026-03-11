@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Title - Maets Games</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/game-details.css">
+</head>
+<body>
+    <header class="game-header">
+        <div class="game-header-content">
+            <div class="game-header-left">
+                <div class="game-cover">
+                    <img src="" alt="Game Cover" id="game-cover">
+                </div>
+                <div class="game-header-info">
+                    <h1 id="game-title">Game Title</h1>
+                    <div class="game-price">
+                        <span class="original-price" id="original-price">R$ 0,00</span>
+                        <span class="current-price" id="current-price">R$ 0,00</span>
+                    </div>
+                    <button class="buy-button">Comprar Agora</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="game-content">
+        <div class="game-main">
+            <section class="game-lore">
+                <h2>História</h2>
+                <p id="game-lore">Game lore text goes here...</p>
+            </section>
+
+            <section class="game-description">
+                <h2>Descrição</h2>
+                <p id="game-description">Game description text goes here...</p>
+            </section>
+
+            <section class="game-requirements">
+                <h2>Requisitos do Sistema</h2>
+                <div class="requirements-grid">
+                    <div class="requirement-section">
+                        <h3>Mínimos</h3>
+                        <ul id="min-requirements">
+                            <li>OS: Windows 10 64-bit</li>
+                            <li>Processador: Intel Core i3-6100 ou AMD Ryzen 3 1200</li>
+                            <li>Memória: 8 GB RAM</li>
+                            <li>Placa de vídeo: NVIDIA GTX 750 Ti ou AMD Radeon R7 360</li>
+                            <li>Armazenamento: 20 GB disponível</li>
+                        </ul>
+                    </div>
+                    <div class="requirement-section">
+                        <h3>Recomendados</h3>
+                        <ul id="rec-requirements">
+                            <li>OS: Windows 10 64-bit</li>
+                            <li>Processador: Intel Core i5-8400 ou AMD Ryzen 5 2600X</li>
+                            <li>Memória: 16 GB RAM</li>
+                            <li>Placa de vídeo: NVIDIA GTX 1060 6GB ou AMD RX 580</li>
+                            <li>Armazenamento: 20 GB disponível</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="game-sidebar">
+            <div class="game-info-card">
+                <div class="info-section">
+                    <h3>Informações</h3>
+                    <ul>
+                        <li><strong>Desenvolvedor:</strong> <span id="game-developer">Developer Name</span></li>
+                        <li><strong>Publicador:</strong> <span id="game-publisher">Publisher Name</span></li>
+                        <li><strong>Data de Lançamento:</strong> <span id="game-release-date">DD/MM/YYYY</span></li>
+                        <li><strong>Plataformas:</strong> <span id="game-platforms">Windows, macOS, Linux</span></li>
+                    </ul>
+                </div>
+                <div class="info-section">
+                    <h3>Categorias</h3>
+                    <div class="game-categories" id="game-categories">
+                        <span class="category-tag">Categoria 1</span>
+                        <span class="category-tag">Categoria 2</span>
+                        <span class="category-tag">Categoria 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-achievements">
+                <h3>Conquistas</h3>
+                <div class="achievements-preview" id="game-achievements">
+                    <div class="achievement">
+                        <img src="../imagens/achievements/first_steps.png" alt="Primeiros Passos">
+                        <span class="achievement-name">Primeiros Passos</span>
+                    </div>
+                    <div class="achievement">
+                        <img src="../imagens/achievements/explorer.png" alt="Explorador">
+                        <span class="achievement-name">Explorador</span>
+                    </div>
+                    <div class="achievement">
+                        <img src="../imagens/achievements/master.png" alt="Mestre">
+                        <span class="achievement-name">Mestre</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/game-details.js"></script>
+</body>
+</html> 

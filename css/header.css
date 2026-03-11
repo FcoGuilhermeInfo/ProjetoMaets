@@ -1,0 +1,355 @@
+/* Importação de fontes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Reset e variáveis */
+:root {
+    --primary-color: #850808;
+    --secondary-color: #000000;
+    --accent-color: #00ff88;
+    --text-color: #ffffff;
+    --text-secondary: #ffffff;
+    --background-dark: #850808;
+    --background-light: #2a2a2a;
+    --border-color: #333333;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Reset global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Estilos do cabeçalho */
+.main-nav {
+    background-color: var(--background-dark);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    margin: 0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex: 1;
+    min-width: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+    background-color: var(--text-color);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    position: relative;
+    flex-grow: 1;
+    max-width: 300px;
+    min-width: 150px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 40px 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    font-size: 0.95em;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.2);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-bar i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.search-bar input:focus + i {
+    color: var(--primary-color);
+}
+
+.user-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    background-color: var(--background-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    display: none;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    z-index: 1001;
+    border: 1px solid var(--border-color);
+}
+
+.user-menu:hover .dropdown-menu {
+    display: block;
+}
+
+.user-menu::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    height: 20px;
+    background: transparent;
+}
+
+.dropdown-menu {
+    margin-top: 0;
+}
+
+.user-info {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.user-info .username {
+    display: block;
+    color: var(--primary-color) !important;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.user-info .balance {
+    display: block;
+    color: var(--accent-color);
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.dropdown-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-menu ul li {
+    margin-bottom: 10px;
+}
+
+.dropdown-menu ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.dropdown-menu ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+/* Media Queries */
+@media (max-width: 1200px) {
+    .nav-links {
+        gap: 20px;
+    }
+    
+    .search-bar {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 992px) {
+    .nav-links {
+        gap: 15px;
+    }
+    
+    .nav-links a {
+        font-size: 1em;
+    }
+    
+    .search-bar {
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        padding: 10px 20px;
+    }
+    
+    .nav-left {
+        gap: 20px;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .nav-right {
+        gap: 15px;
+    }
+    
+    .search-bar {
+        max-width: 180px;
+    }
+    
+    .user-menu {
+        margin-left: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo a {
+        font-size: 1.2em;
+    }
+    
+    .logo img {
+        height: 30px;
+    }
+    
+    .nav-right {
+        gap: 10px;
+    }
+    
+    .search-bar {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-bar {
+        display: none;
+    }
+    
+    .nav-right {
+        gap: 5px;
+    }
+} 

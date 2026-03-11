@@ -1,0 +1,346 @@
+/* General Styles for Community Page */
+:root {
+    --maets-dark-grey: #1a1a1a;
+    --maets-medium-grey: #2a2a2a;
+    --maets-light-grey: #cccccc;
+    --maets-red: #e63946;
+    --maets-hover-red: #c1121f;
+    --maets-text-color: #e0e0e0;
+    --maets-text-muted: #b0b0b0;
+    --maets-border-color: rgba(255, 255, 255, 0.1);
+    --maets-hover-bg: rgba(255, 255, 255, 0.05);
+    --maets-card-bg: #2a2a2a;
+    --maets-input-bg: #1a1a1a;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--maets-dark-grey);
+    color: var(--maets-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Ensure header and footer don't shrink */
+nav.main-nav, footer {
+    flex-shrink: 0;
+}
+
+/* Main content area */
+main.community-main {
+    flex-grow: 1;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.community-container {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Layout */
+.community-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (min-width: 1024px) {
+    .community-layout {
+        flex-direction: row;
+    }
+
+    .community-content {
+        flex: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .community-sidebar {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Section Styling */
+.community-section {
+    background-color: var(--maets-card-bg);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.community-section h2 {
+    margin: 0 0 20px 0;
+    color: var(--maets-text-color);
+    font-size: 1.2em;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--maets-border-color);
+}
+
+/* Activity Feed */
+.activity-feed .activity-post {
+    background-color: var(--maets-card-bg);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid var(--maets-border-color);
+    transition: all 0.2s ease;
+}
+
+.activity-feed .activity-post:hover {
+    border-color: var(--maets-red);
+    transform: translateY(-2px);
+}
+
+.activity-feed .post-author {
+    font-weight: 600;
+    color: var(--maets-red);
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.activity-feed .post-content {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.activity-feed .post-meta {
+    font-size: 0.85em;
+    color: var(--maets-text-muted);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Comments */
+.comments-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--maets-border-color);
+}
+
+.comment {
+    background-color: var(--maets-input-bg);
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: var(--maets-red);
+    margin-right: 8px;
+}
+
+/* Comment Form */
+.add-comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.add-comment-form .comment-input {
+    flex-grow: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--maets-border-color);
+    border-radius: 4px;
+    background-color: var(--maets-input-bg);
+    color: var(--maets-text-color);
+    font-size: 0.9em;
+}
+
+.add-comment-form .comment-button {
+    background-color: var(--maets-red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+
+.add-comment-form .comment-button:hover {
+    background-color: var(--maets-hover-red);
+}
+
+/* Discussions */
+.discussion-thread {
+    background-color: var(--maets-card-bg);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--maets-border-color);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.discussion-thread:hover {
+    border-color: var(--maets-red);
+    transform: translateY(-2px);
+}
+
+.thread-title {
+    font-weight: 600;
+    color: var(--maets-text-color);
+    margin-bottom: 5px;
+}
+
+.thread-meta {
+    font-size: 0.85em;
+    color: var(--maets-text-muted);
+}
+
+/* Sidebar */
+.community-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.community-links li {
+    margin-bottom: 8px;
+}
+
+.community-links a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--maets-text-color);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.community-links a:hover {
+    background-color: var(--maets-hover-bg);
+    color: var(--maets-red);
+}
+
+/* Online Users */
+.online-users #online-users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.online-user {
+    padding: 8px 12px;
+    background-color: var(--maets-input-bg);
+    border-radius: 4px;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.online-user::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--maets-card-bg);
+    margin: 50px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--maets-text-color);
+    font-size: 1.3em;
+    border-bottom: 1px solid var(--maets-border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-content form div {
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--maets-text-color);
+    font-weight: 500;
+}
+
+.modal-content input[type="text"],
+.modal-content textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--maets-border-color);
+    border-radius: 4px;
+    background-color: var(--maets-input-bg);
+    color: var(--maets-text-color);
+    font-size: 0.9em;
+}
+
+.modal-content button[type="submit"] {
+    background-color: var(--maets-red);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: var(--maets-hover-red);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5em;
+    color: var(--maets-text-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover {
+    color: var(--maets-red);
+} 

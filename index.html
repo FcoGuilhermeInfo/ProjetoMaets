@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maets - Sua Plataforma de Jogos</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html">Loja</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="community.html">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="#" id="logoutBtn">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="featured-games">
+            <div class="featured-banner-container">
+                <div class="featured-banner-item active" style="background-image: url('imagens/enchantedglade.png');">
+                    <div class="banner-content">
+                        <h2>Enchanted Glade</h2>
+                        <p>Explore um mundo mágico, vasto e cheio de mistérios e perigos!</p>
+                        <button class="cta-button">Saiba Mais</button>
+                    </div>
+                </div>
+                <div class="featured-banner-item" style="background-image: url('imagens/speedrush.png');">
+                    <div class="banner-content">
+                        <h2>Speed Rush</h2>
+                        <p>Passe por todos os obstáculos com a velocidade máxima!</p>
+                        <button class="cta-button">Saiba Mais</button>
+                    </div>
+                </div>
+                <div class="featured-banner-item" style="background-image: url('imagens/toprecipes.png');">
+                    <div class="banner-content">
+                        <h2>Top Recipes</h2>
+                        <p>Crie suas próprias receitas e compartilhe com os outros!</p>
+                        <button class="cta-button">Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="special-offers">
+            <h2>Ofertas Especiais</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="discount-badge">-50%</div>
+                    <img src="imagens/soccerleague.png" alt="Soccer League">
+                    <div class="offer-info">
+                        <h3>Soccer League</h3>
+                        <div class="price">
+                            <span class="original">R$ 299,90</span>
+                            <span class="discounted">R$ 199,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="discount-badge">-40%</div>
+                    <img src="imagens/speedrush.png" alt="Speed Rush">
+                    <div class="offer-info">
+                        <h3>Speed Rush</h3>
+                        <div class="price">
+                            <span class="original">R$ 149,90</span>
+                            <span class="discounted">R$ 89,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="discount-badge">-25%</div>
+                    <img src="imagens/sunnydays.png" alt="Sunny Days">
+                    <div class="offer-info">
+                        <h3>Sunny Days</h3>
+                        <div class="price">
+                            <span class="original">R$ 179,90</span>
+                            <span class="discounted">R$ 71,90</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-games">
+            <h2>Jogos Populares</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="imagens/mysticquest.png" alt="Mystic Quest">
+                    <div class="game-info">
+                        <h3>Mystic Quest</h3>
+                        <div class="game-tags">
+                            <span>Mundo Aberto</span>
+                            <span>Luta</span>
+                        </div>
+                        <div class="game-price">Grátis</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/urbancodes.png" alt="Urban Codes">
+                    <div class="game-info">
+                        <h3>Urban Codes</h3>
+                        <div class="game-tags">
+                            <span>Hacker</span>
+                            <span>Ação</span>
+                        </div>
+                        <div class="game-price">R$ 299,90</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/dragondomain.png" alt="Dragon Domain">
+                    <div class="game-info">
+                        <h3>Dragon Domain</h3>
+                        <div class="game-tags">
+                            <span>Aventura</span>
+                            <span>Ação</span>
+                        </div>
+                        <div class="game-price">R$ 249,90</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <img src="imagens/cybermission2088.png" alt="Cyber Mission 2088">
+                    <div class="game-info">
+                        <h3>Cyber Mission 2088</h3>
+                        <div class="game-tags">
+                            <span>FPS</span>
+                            <span>Ação</span>
+                        </div>
+                        <div class="game-price">R$ 349,90</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="mailto:contato@maets.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://twitter.com/maets" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com/maets" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/maets_br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Maets. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/user-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar se está logado
+            if (!UserData.isLoggedIn()) {
+                window.location.replace('login-subs.html');
+                return;
+            }
+
+            // Atualizar dados do usuário
+            const userData = UserData.getAll();
+            document.querySelector('.user-avatar').src = userData.avatar;
+            document.querySelector('.user-name').textContent = userData.fullName;
+            document.querySelector('.balance').textContent = userData.balance;
+
+            // Adicionar evento de logout
+            document.querySelector('.user-menu .dropdown-menu a:last-child').addEventListener('click', (e) => {
+                e.preventDefault();
+                UserData.logout();
+                window.location.replace('login-subs.html');
+            });
+        });
+    </script>
+    <script src="js/home.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

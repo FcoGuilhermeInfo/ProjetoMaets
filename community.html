@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidade - MAETS</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header from index.html -->
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html">Loja</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="community.html" class="active">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="index.html">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="community-main">
+        <div class="community-container">
+            
+            <div class="community-layout">
+                <div class="community-content">
+                    <h1>Página da Comunidade</h1>
+                    
+                    <!-- Activity Feed Section -->
+                    <section class="community-section activity-feed">
+                        <h2>Atividade Recente</h2>
+                        <div id="activity-feed-content">
+                            <!-- Conteúdo dinâmico da atividade será carregado aqui -->
+                            <div class="activity-post">
+                                <div class="post-author">Nome do Usuário</div>
+                                <div class="post-content">Acabou de jogar um novo jogo! #MAETS</div>
+                                <div class="post-meta">5 curtidas | 2 comentários</div>
+                                <div class="comments-section">
+                                    <div class="comments-list">
+                                        <div class="comment">
+                                            <span class="comment-author">Nome do Comentador</span>: <span class="comment-text">Conteúdo do comentário</span>
+                                        </div>
+                                    </div>
+                                    <form class="add-comment-form">
+                                        <input type="text" placeholder="Adicionar um comentário..." class="comment-input">
+                                        <button type="submit" class="comment-button">Comentar</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="activity-post">
+                                <div class="post-author">Outro Usuário</div>
+                                <div class="post-content">Confira este guia que escrevi!</div>
+                                <div class="post-meta">10 curtidas | 5 comentários</div>
+                                <div class="comments-section">
+                                    <div class="comments-list">
+                                        <div class="comment">
+                                            <span class="comment-author">Nome do Comentador</span>: <span class="comment-text">Conteúdo do comentário</span>
+                                        </div>
+                                    </div>
+                                    <form class="add-comment-form">
+                                        <input type="text" placeholder="Adicionar um comentário..." class="comment-input">
+                                        <button type="submit" class="comment-button">Comentar</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <!-- Mais posts... -->
+                        </div>
+                    </section>
+
+                    <!-- Discussions Section -->
+                    <section class="community-section discussions-section">
+                        <h2>
+                            Discussões
+                            <button id="new-debate-button" class="new-post-button">+ Novo Debate</button>
+                        </h2>
+                        <div id="discussions-content">
+                            <!-- Tópicos de discussão dinâmicos serão carregados aqui -->
+                            <div class="discussion-thread">
+                                <div class="thread-title">Procurando por um grupo para jogar</div>
+                                <div class="thread-meta">Iniciado por Usuário A | 15 respostas</div>
+                            </div>
+                            <div class="discussion-thread">
+                                <div class="thread-title">Feedback sobre a atualização recente</div>
+                                <div class="thread-meta">Iniciado por Usuário B | 30 respostas</div>
+                            </div>
+                            <!-- Mais tópicos... -->
+                        </div>
+                    </section>
+
+                    <!-- Guides Section -->
+                    <section class="community-section guides-section">
+                        <h2>Guias</h2>
+                        <div id="guides-content">
+                            <!-- Guias dinâmicos serão carregados aqui -->
+                            <div class="guide-item">
+                                <div class="guide-title">Guia para Iniciantes de Jogo X</div>
+                                <div class="guide-meta">Por Usuário C | 1000 visualizações</div>
+                            </div>
+                            <!-- Mais guias... -->
+                        </div>
+                    </section>
+                </div>
+
+                <div class="community-sidebar">
+                    <!-- Conteúdo da barra lateral -->
+                    <section class="community-section online-users">
+                        <h2>Usuários Online</h2>
+                        <div id="online-users-list">
+                            <!-- Lista dinâmica de usuários online -->
+                            <div class="online-user">Usuário 1</div>
+                            <div class="online-user">Usuário 2</div>
+                            <div class="online-user">Usuário 3</div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer from index.html -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+            <div class="social-links">
+                <a href="mailto:contato@maets.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://twitter.com/maets" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com/maets" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/maets_br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Maets. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for New Debate -->
+    <div id="new-debate-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Criar Novo Debate</h2>
+            <form id="new-debate-form">
+                <div>
+                    <label for="debate-title">Título:</label>
+                    <input type="text" id="debate-title" name="title" required>
+                </div>
+                <div>
+                    <label for="debate-content">Conteúdo:</label>
+                    <textarea id="debate-content" name="content" rows="8" required></textarea>
+                </div>
+                <button type="submit">Publicar Debate</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/user-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar se está logado
+            if (!UserData.isLoggedIn()) {
+                window.location.replace('login-subs.html');
+                return;
+            }
+
+            // Atualizar dados do usuário
+            const userData = UserData.getAll();
+            document.querySelector('.user-avatar img').src = userData.avatar;
+            document.querySelector('.user-info .username').textContent = userData.fullName;
+            document.querySelector('.user-info .balance').textContent = userData.balance;
+
+            // Adicionar evento de logout
+            document.querySelector('.user-menu ul li:last-child a').addEventListener('click', (e) => {
+                e.preventDefault();
+                UserData.logout();
+                window.location.replace('login-subs.html');
+            });
+        });
+    </script>
+    <script src="js/community.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

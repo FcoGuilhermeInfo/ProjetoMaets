@@ -1,0 +1,1269 @@
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #1a1a1a;
+    --accent-color: #00ff88;
+    --text-color: #e0e0e0;
+    --dark-text: #ffffff;
+    --success-color: #00ff88;
+    --error-color: #e63946;
+    --gradient-start: #e63946;
+    --gradient-end: #ff6b6b;
+    --card-bg: #2a2a2a;
+    --card-hover: #e63946;
+    --border-color: #e63946;
+    --card-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    
+    /* Steam-like colors, adjusted for Maets branding */
+    --steam-dark-bg: #1a2025; /* Similar ao fundo da Steam */
+    --steam-card-bg: #1a2228; /* Fundo dos cards da Steam */
+    --steam-info-bg: #1b2838; /* Fundo da área de informação dos cards da Steam */
+    --steam-text-color: #c7d5e0; /* Cor de texto padrão da Steam */
+    --steam-light-text: #8b978f; /* Cor de texto mais clara/secundária da Steam */
+    --steam-discount-bg: #4c6b22; /* Fundo verde para descontos da Steam */
+    --steam-discount-text: #bfff00; /* Texto verde vibrante para descontos da Steam */
+    --steam-link-blue: #5d97bc; /* Azul para links e botões da Steam */
+    --steam-link-blue-hover: #407b9a; /* Azul mais escuro para hover de links da Steam */
+
+    /* Maets Branding Colors (use these for primary accents where Steam doesn't have a specific color for that element) */
+    --maets-primary-color: #e63946;
+    --maets-secondary-color: #1a1a1a;
+    --maets-accent-color: #00ff88;
+    --maets-gradient-start: #e63946;
+    --maets-gradient-end: #ff6b6b;
+    --maets-dark-grey: #1a1a1a;
+    --maets-medium-grey: #2a2a2a;
+    --maets-light-grey: #cccccc;
+    --maets-red: #e63946;
+    --maets-hover-red: #c1121f;
+    --maets-text-color: #e0e0e0;
+    --maets-text-muted: #b0b0b0;
+    --maets-border-color: rgba(255, 255, 255, 0.1);
+    --maets-hover-bg: rgba(255, 255, 255, 0.05);
+    --maets-card-bg: #2a2a2a;
+    --maets-input-bg: #1a1a1a;
+    --maets-discount-bg: #e63946;
+    --maets-discount-text: #ffffff;
+    --maets-link-blue: #66c0f4;
+    --maets-link-blue-hover: #1999ff;
+}
+
+/* Reset e estilos gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--maets-dark-grey);
+    color: var(--maets-text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+    padding: 0;
+    width: 100%;
+    background-color: var(--maets-dark-grey);
+}
+
+/* Search Bar */
+.search-bar {
+    position: relative;
+    width: 300px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: 1px solid #404040;
+    border-radius: 4px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.2);
+}
+
+.search-bar input::placeholder {
+    color: #666;
+}
+
+.search-bar i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.search-bar input:focus + i {
+    color: #00ff88;
+}
+
+/* Featured Games */
+.featured-games {
+    height: 500px;
+    margin-bottom: 2rem;
+    background-color: var(--maets-dark-grey);
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.featured-carousel {
+    height: 100%;
+    position: relative;
+}
+
+.featured-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+}
+
+.featured-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.featured-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.featured-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    color: white;
+}
+
+.featured-content {
+    max-width: 600px;
+    margin: 0;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.featured-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.featured-content p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    max-width: 500px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.featured-promotion-block {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1.5rem;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 0.5rem;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 500px;
+}
+
+.price-and-buy-area {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.discount-percentage {
+    background: var(--maets-red);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+}
+
+.current-price {
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    color: var(--accent-color);
+}
+
+.buy-button {
+    background: var(--maets-red);
+    color: white;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+}
+
+.buy-button:hover {
+    background: var(--maets-hover-red);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Carousel Dots */
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 2;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.dot.active {
+    background: var(--maets-red);
+    transform: scale(1.2);
+    border-color: white;
+}
+
+/* Carousel Navigation */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 2;
+}
+
+.carousel-nav button {
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.carousel-nav button:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .featured-content {
+        padding-left: 1.5rem;
+    }
+
+    .featured-content h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .featured-games {
+        height: 400px;
+    }
+
+    .featured-content {
+        padding-left: 1rem;
+    }
+
+    .featured-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .featured-content p {
+        font-size: 1rem;
+    }
+
+    .price-and-buy-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .buy-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .carousel-nav {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .featured-games {
+        height: 350px;
+    }
+
+    .featured-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .featured-promotion-block {
+        padding: 1rem;
+    }
+
+    .current-price {
+        font-size: 1.5rem;
+    }
+}
+
+/* Game Cards */
+.game-card {
+    position: relative;
+    background: var(--maets-card-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.game-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Discount Badge */
+.discount-badge,
+.free-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.discount-badge {
+    background: #ff4d4d;
+    transform: rotate(5deg);
+}
+
+.free-badge {
+    background: #4CAF50;
+    transform: rotate(-5deg);
+}
+
+/* Game Info */
+.game-info {
+    padding: 12px;
+    background: linear-gradient(to bottom, var(--maets-card-bg), rgba(0, 0, 0, 0.3));
+}
+
+.game-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--maets-text-color);
+}
+
+.game-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--maets-text-color);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+/* Price Area */
+.price-and-discount-area {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px;
+    border-top: 1px solid var(--maets-border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.current-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.current-price[data-price-range="high"] {
+    color: #ff4d4d;
+}
+
+.current-price[data-price-range="medium"] {
+    color: #ffa726;
+}
+
+.current-price[data-price-range="low"] {
+    color: #4CAF50;
+}
+
+.current-price[data-price-range="free"] {
+    color: #4CAF50;
+    text-transform: uppercase;
+}
+
+/* Special Offers and New Releases Headers */
+.special-offers h2,
+.new-releases h2 {
+    color: var(--maets-text-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--maets-border-color);
+    padding-bottom: 0.5rem;
+}
+
+.view-more-button {
+    background-color: transparent;
+    color: var(--steam-link-blue);
+    border: 1px solid var(--steam-link-blue);
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: normal;
+    transition: all 0.2s ease;
+}
+
+.view-more-button:hover {
+    background-color: var(--steam-link-blue);
+    color: #ffffff;
+}
+
+/* Game Cards */
+.offers-grid,
+.releases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+    padding: 1rem;
+}
+
+.offers-grid .game-card:hover,
+.releases-grid .game-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.offers-grid .game-card:hover img,
+.releases-grid .game-card:hover img {
+    transform: scale(1.05);
+}
+
+.offers-grid .game-info,
+.releases-grid .game-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    color: var(--maets-text-color);
+    background-color: var(--maets-card-bg);
+    position: relative;
+}
+
+.offers-grid .game-title,
+.releases-grid .game-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--maets-text-color);
+    transition: color 0.2s ease;
+}
+
+.offers-grid .game-card:hover .game-title,
+.releases-grid .game-card:hover .game-title {
+    color: var(--maets-red);
+}
+
+.offers-grid .promotion-label,
+.releases-grid .promotion-label {
+    font-size: 0.8rem;
+    color: var(--maets-text-muted);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Categories */
+.categories {
+    padding: 2rem;
+    background-color: var(--maets-dark-grey);
+    margin-bottom: 2rem;
+}
+
+.categories h2 {
+    color: var(--maets-text-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--maets-border-color);
+    padding-bottom: 0.5rem;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    background-color: var(--maets-card-bg);
+    border-radius: 4px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--maets-text-color);
+    transition: all 0.2s ease;
+    border: 1px solid var(--maets-border-color);
+}
+
+.category-card:hover {
+    background-color: var(--maets-hover-bg);
+    transform: translateY(-2px);
+    border-color: var(--maets-red);
+}
+
+.category-card i {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--maets-red);
+}
+
+.category-card span {
+    font-size: 1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Game Grids */
+.special-offers,
+.new-releases {
+    padding: 2rem;
+    background-color: var(--maets-dark-grey);
+}
+
+/* Game Cards Additional Info */
+.game-card .game-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--maets-text-muted);
+}
+
+.game-card .game-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.game-card .game-meta i {
+    font-size: 0.9rem;
+}
+
+/* Hover Effects */
+.game-card:hover .game-title {
+    color: var(--maets-red);
+}
+
+/* Section Headers */
+.special-offers h2,
+.new-releases h2,
+.categories h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--maets-border-color);
+    margin-bottom: 1.5rem;
+}
+
+.special-offers h2::after,
+.new-releases h2::after {
+    content: "Ver mais";
+    font-size: 0.9rem;
+    color: var(--maets-red);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.special-offers h2:hover::after,
+.new-releases h2:hover::after {
+    color: var(--maets-hover-red);
+}
+
+/* Price Styling */
+.price-and-discount-area {
+    position: relative;
+}
+
+.price-and-discount-area::before {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--maets-border-color);
+}
+
+/* Category Cards Enhancement */
+.category-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.category-card:hover::before {
+    opacity: 1;
+}
+
+/* Featured Slide Enhancement */
+.featured-slide::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.8));
+    pointer-events: none;
+}
+
+/* Buy Button Enhancement */
+.buy-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.buy-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.buy-button:hover::after {
+    left: 100%;
+}
+
+/* Price Ranges Colors */
+.current-price[data-price-range="high"] {
+    color: #ff4d4d;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.current-price[data-price-range="medium"] {
+    color: #ffa726;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.current-price[data-price-range="low"] {
+    color: #4CAF50;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.current-price[data-price-range="free"] {
+    color: #4CAF50;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Game Card Image with Discount */
+.game-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card .discount-badge,
+.game-card .free-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+    transform: rotate(5deg);
+    animation: pulse 2s infinite;
+}
+
+.game-card .discount-badge {
+    background: linear-gradient(135deg, #ff4d4d, #ff0000);
+    color: white;
+}
+
+.game-card .free-badge {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    text-transform: uppercase;
+    transform: rotate(-5deg);
+}
+
+@keyframes pulse {
+    0% {
+        transform: rotate(5deg) scale(1);
+    }
+    50% {
+        transform: rotate(5deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(5deg) scale(1);
+    }
+}
+
+.game-card .free-badge {
+    animation: pulseFree 2s infinite;
+}
+
+@keyframes pulseFree {
+    0% {
+        transform: rotate(-5deg) scale(1);
+    }
+    50% {
+        transform: rotate(-5deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(-5deg) scale(1);
+    }
+}
+
+/* Game Card Hover Effects */
+.game-card:hover .discount-badge {
+    animation: none;
+    transform: rotate(5deg) scale(1.1);
+}
+
+.game-card:hover .free-badge {
+    animation: none;
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.game-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Price and Discount Area */
+.price-and-discount-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding: 0.7rem;
+    border-top: 1px solid var(--maets-border-color);
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.05), transparent);
+    border-radius: 0 0 4px 4px;
+}
+
+/* Store Page Styles */
+.store-header {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+}
+
+.store-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #ff4444;
+}
+
+.store-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    color: #ffffff;
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background: #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+}
+
+.game-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.game-info {
+    padding: 1.5rem;
+}
+
+.game-info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.game-info p {
+    margin: 0 0 1rem 0;
+    color: #999999;
+    font-size: 0.9rem;
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.game-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00ff88; /* Mantendo verde para preços */
+}
+
+.game-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffd700;
+}
+
+.game-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.buy-btn, .wishlist-btn {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.buy-btn {
+    background: #ff4444;
+    color: #ffffff;
+}
+
+.buy-btn:hover {
+    background: #ff6666;
+}
+
+.wishlist-btn {
+    background: #404040;
+    color: #ffffff;
+}
+
+.wishlist-btn:hover {
+    background: #505050;
+}
+
+/* Game Details Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #2a2a2a;
+    width: 90%;
+    max-width: 800px;
+    margin: 2rem auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #404040;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999999;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #ffffff;
+}
+
+.game-details {
+    padding: 1.5rem;
+}
+
+.game-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.game-details-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.game-details-info h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.game-details-info p {
+    margin: 0 0 1.5rem 0;
+    color: #999999;
+    line-height: 1.6;
+}
+
+.game-details-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    background: #333333;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.meta-item h5 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.9rem;
+    color: #999999;
+}
+
+.meta-item p {
+    margin: 0;
+    color: #ffffff;
+}
+
+.game-details-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.game-details-actions button {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.game-details-actions .buy-btn {
+    background: #ff4444;
+    color: #ffffff;
+}
+
+.game-details-actions .buy-btn:hover {
+    background: #ff6666;
+}
+
+.game-details-actions .wishlist-btn {
+    background: #404040;
+    color: #ffffff;
+}
+
+.game-details-actions .wishlist-btn:hover {
+    background: #505050;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .store-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .store-header {
+        padding: 2rem 1rem;
+    }
+
+    .store-header h1 {
+        font-size: 2rem;
+    }
+
+    .store-grid {
+        padding: 0 1rem;
+    }
+
+    .game-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-details-image {
+        height: 200px;
+    }
+
+    .game-details-actions {
+        flex-direction: column;
+    }
+}
+
+.game-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.game-link:hover {
+    color: inherit;
+}
+
+.game-card {
+    position: relative;
+    background: var(--background-light);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.game-info {
+    padding: 15px;
+}
+
+.game-title {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.game-tags span {
+    background: var(--background-dark);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.game-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.discount {
+    background: var(--accent-color);
+    color: var(--background-dark);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.original-price {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-size: 0.9rem;
+}
+
+.current-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.buy-button {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0 0 8px 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.buy-button:hover {
+    background: var(--maets-hover-red);
+} 

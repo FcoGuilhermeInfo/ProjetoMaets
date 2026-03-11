@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte - GameVerse</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/support.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html">Loja</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="community.html">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username" style="color: var(--primary-color) !important;">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="index.html">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="support-header">
+            <h1>Central de Suporte</h1>
+            <p>Como podemos ajudar você hoje?</p>
+        </header>
+
+        <div class="support-grid">
+            <div class="tickets-section">
+                <div class="section-header">
+                    <h2>Meus Tickets</h2>
+                    <button class="new-ticket-btn">
+                        <i class="fas fa-plus"></i>
+                        Novo Ticket
+                    </button>
+                </div>
+                <div class="tickets-list">
+                    <!-- Tickets serão inseridos aqui via JavaScript -->
+                </div>
+            </div>
+
+            <div class="support-sidebar">
+                <div class="faq-section">
+                    <h2>Perguntas Frequentes</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Como solicitar um reembolso?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Você pode solicitar um reembolso dentro de 14 dias após a compra, desde que não tenha jogado mais de 2 horas. Acesse a página do jogo na sua biblioteca e clique em "Solicitar Reembolso".</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Como atualizar minhas informações de pagamento?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Acesse as configurações da sua conta, vá para a seção "Pagamentos" e clique em "Gerenciar Métodos de Pagamento". Lá você pode adicionar, remover ou atualizar seus cartões e outras formas de pagamento.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>O que fazer se um jogo não está funcionando?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Primeiro, verifique se seu computador atende aos requisitos mínimos do jogo. Em seguida, tente verificar a integridade dos arquivos do jogo através do launcher. Se o problema persistir, abra um ticket de suporte.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h2>Contato</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h3>Email</h3>
+                                <p>suporte@gameverse.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h3>Telefone</h3>
+                                <p>0800 123 4567</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h3>Horário de Atendimento</h3>
+                                <p>Segunda a Sexta: 9h às 18h</p>
+                                <p>Sábado: 9h às 13h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Novo Ticket -->
+    <div id="newTicketModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Ticket de Suporte</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="newTicketForm">
+                <div class="form-group">
+                    <label for="ticketSubject">Assunto</label>
+                    <input type="text" id="ticketSubject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticketCategory">Categoria</label>
+                    <select id="ticketCategory" required>
+                        <option value="technical">Problemas Técnicos</option>
+                        <option value="account">Conta e Segurança</option>
+                        <option value="payment">Pagamentos e Reembolsos</option>
+                        <option value="game">Problemas com Jogos</option>
+                        <option value="other">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticketPriority">Prioridade</label>
+                    <select id="ticketPriority" required>
+                        <option value="low">Baixa</option>
+                        <option value="medium">Média</option>
+                        <option value="high">Alta</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticketDescription">Descrição do Problema</label>
+                    <textarea id="ticketDescription" rows="5" required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancelar</button>
+                    <button type="submit" class="submit-btn">Enviar Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="mailto:contato@maets.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://twitter.com/maets" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com/maets" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/maets_br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Maets. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/support.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

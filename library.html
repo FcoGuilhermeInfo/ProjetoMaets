@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Maets Games</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/library-new.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html">Loja</a>
+                <a href="library.html" class="active">Biblioteca</a>
+                <a href="community.html">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="imagens/default-avatar.png" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="#" id="logoutBtn">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="library-container">
+            <div class="library-header">
+                <h1 class="library-title">Minha Biblioteca</h1>
+                <div class="library-stats">
+                    <span class="stat-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span class="stat-value">0</span>
+                        <span class="stat-label">Jogos</span>
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-download"></i>
+                        <span class="stat-value">0</span>
+                        <span class="stat-label">Instalados</span>
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="stat-value">0h</span>
+                        <span class="stat-label">Tempo Total</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="library-filters">
+                <div class="filter-group">
+                    <button class="filter-button active" data-filter="all">
+                        <i class="fas fa-th-large"></i> Todos
+                    </button>
+                    <button class="filter-button" data-filter="installed">
+                        <i class="fas fa-download"></i> Instalados
+                    </button>
+                    <button class="filter-button" data-filter="recent">
+                        <i class="fas fa-clock"></i> Recentes
+                    </button>
+                </div>
+                <select class="sort-select">
+                    <option value="name"><i class="fas fa-sort-alpha-down"></i> Nome</option>
+                    <option value="rating"><i class="fas fa-star"></i> Avaliação</option>
+                    <option value="playtime"><i class="fas fa-clock"></i> Tempo de Jogo</option>
+                    <option value="lastPlayed"><i class="fas fa-calendar"></i> Último Jogado</option>
+                </select>
+            </div>
+
+            <div class="search-bar library-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Pesquisar na biblioteca...">
+            </div>
+
+            <div class="library-games">
+                <!-- Os jogos serão carregados dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="mailto:contato@maets.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://twitter.com/maets" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com/maets" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/maets_br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Maets. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/user-data.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 

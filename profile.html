@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Maets</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/search-bar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ... existing styles ... */
+
+        .avatar-options-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .predefined-avatar-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .predefined-avatar-option:hover {
+            transform: scale(1.1);
+            border-color: #66c0f4;
+        }
+
+        .predefined-avatar-option.selected {
+            border-color: #66c0f4;
+            box-shadow: 0 0 10px rgba(102, 192, 244, 0.5);
+        }
+
+        .edit-avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #modal-avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #66c0f4;
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="imagens/maetslogo.png" alt="Maets Logo">
+                    MAETS
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="store.html">Loja</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="community.html">Comunidade</a>
+                <a href="support.html">Suporte</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar jogos...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <img id="header-avatar" src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&s=30" alt="User Avatar">
+                </div>
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <span class="username">Nome do Usuário</span>
+                        <span class="balance">R$ 150,00</span>
+                    </div>
+                    <ul>
+                        <li><a href="profile.html">Perfil</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="index.html">Sair</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content area inspired by Steam profile layout -->
+    <main class="profile-main-container">
+        <!-- Avatar and basic info -->
+        <div class="profile-header-steam-like profile-section">
+            <div class="avatar-container">
+                <img id="profile-avatar" src="imagens/default-avatar.png" alt="Avatar do usuário">
+                <div class="avatar-overlay">
+                    <label for="modal-avatar-input" class="change-avatar-btn">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                </div>
+            </div>
+            <div class="profile-info-steam-like">
+                <h2 id="user-name">Nome do Usuário</h2>
+                <p id="user-level">Nível 5</p>
+                <div class="years-of-service-xp">
+                    <span>12 Anos de Serviço</span>
+                    <span>600 XP</span>
+                </div>
+                <a href="#" class="edit-profile-btn">Editar Perfil</a>
+            </div>
+        </div>
+
+        <!-- Game Collector / Stats Section -->
+        <div class="profile-section">
+            <h3>Coleção de Jogos</h3>
+             <div class="profile-stats-steam-like">
+                <div class="stat-item">
+                    <span class="stat-label">Jogos na Biblioteca</span>
+                    <span class="stat-value">12</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">DLCs Adquiridos</span>
+                    <span class="stat-value">24</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Lista de Desejos</span>
+                    <span class="stat-value">8</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="profile-section">
+            <h3>Atividade Recente</h3>
+            <div class="activity-list-steam-like">
+                <div class="activity-item-steam-like">
+                    <i class="fas fa-gamepad activity-icon"></i>
+                    <div class="activity-content">
+                        <div class="activity-title">Jogou Speed Rush</div>
+                        <div class="activity-time">Há 2 horas</div>
+                    </div>
+                </div>
+                <div class="activity-item-steam-like">
+                    <i class="fas fa-shopping-cart activity-icon"></i>
+                    <div class="activity-content">
+                        <div class="activity-title">Comprou Enchanted Glade</div>
+                        <div class="activity-time">Há 1 dia</div>
+                    </div>
+                </div>
+                 <div class="activity-item-steam-like">
+                    <i class="fas fa-user-plus activity-icon"></i>
+                    <div class="activity-content">
+                        <div class="activity-title">Adicionou novo amigo</div>
+                         <div class="activity-time">Há 2 dias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Progress Section -->
+         <div class="profile-section">
+            <h3>Progresso de Conquistas</h3>
+             <div class="achievements-grid-steam-like">
+                <div class="achievement-card-steam-like">
+                    <i class="fas fa-trophy achievement-icon"></i>
+                    <div class="achievement-title">Primeiro Jogo</div>
+                    <div class="achievement-desc">Adicionou seu primeiro jogo à biblioteca</div>
+                </div>
+                <div class="achievement-card-steam-like">
+                    <i class="fas fa-users achievement-icon"></i>
+                    <div class="achievement-title">Social</div>
+                    <div class="achievement-desc">Adicionou 10 amigos</div>
+                </div>
+                <div class="achievement-card-steam-like">
+                    <i class="fas fa-clock achievement-icon"></i>
+                     <div class="achievement-title">Veterano</div>
+                    <div class="achievement-desc">Completou 100 horas de jogo</div>
+                </div>
+                 <div class="achievement-card-steam-like">
+                    <i class="fas fa-star achievement-icon"></i>
+                     <div class="achievement-title">Colecionador</div>
+                     <div class="achievement-desc">Adicionou 10 jogos à biblioteca</div>
+                 </div>
+             </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="index.html">Tela Inicial</a></li>
+                    <li><a href="store.html">Loja</a></li>
+                    <li><a href="library.html">Biblioteca</a></li>
+                    <li><a href="community.html">Comunidade</a></li>
+                    <li><a href="support.html">Suporte</a></li>
+                </ul>
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/maetsgames" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Maets. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Edição de Perfil -->
+    <div id="edit-profile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Editar Perfil</h3>
+            <div class="profile-edit-form">
+                <div class="info-group">
+                    <label>Avatar</label>
+                    <div class="edit-avatar-container">
+                        <img id="modal-avatar-preview" src="imagens/default-avatar.png" alt="Avatar preview">
+                        <div class="avatar-options-grid">
+                            <!-- Avatares gamer pré-definidos -->
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer1" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer1" alt="Gamer Avatar 1">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer2" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer2" alt="Gamer Avatar 2">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer3" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer3" alt="Gamer Avatar 3">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer4" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer4" alt="Gamer Avatar 4">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer5" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer5" alt="Gamer Avatar 5">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer6" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer6" alt="Gamer Avatar 6">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer7" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer7" alt="Gamer Avatar 7">
+                            <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer8" class="predefined-avatar-option" data-avatar-url="https://api.dicebear.com/7.x/pixel-art/svg?seed=gamer8" alt="Gamer Avatar 8">
+                        </div>
+                    </div>
+                </div>
+                <div class="info-group">
+                    <label for="full-name">Nome Completo</label>
+                    <input type="text" id="full-name">
+                </div>
+                <div class="info-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" id="user-email" readonly>
+                </div>
+                <div class="info-group">
+                    <label for="user-bio">Biografia</label>
+                    <textarea id="user-bio" rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button id="save-profile" class="btn-primary">Salvar Alterações</button>
+                    <button id="logout-btn" class="btn-secondary">Sair</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/user-data.js"></script>
+    <script>
+        // Verificar se o UserData foi carregado corretamente
+        if (typeof UserData === 'undefined') {
+            console.error('UserData não foi carregado corretamente!');
+        }
+    </script>
+    <script src="js/profile.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html> 
